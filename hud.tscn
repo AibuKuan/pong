@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvqtnfdoucc6s"]
+
+[ext_resource type="PackedScene" uid="uid://dupep4gyp5eh3" path="res://menu.tscn" id="1_37p78"]
+[ext_resource type="Script" uid="uid://bblr41veouu3t" path="res://hud.gd" id="1_64ctp"]
+[ext_resource type="Texture2D" uid="uid://c1qy1yhs0dsjo" path="res://assets/menu.svg" id="2_8sq4i"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_64ctp")
+
+[node name="OpenMenu" type="Button" parent="."]
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 23.0
+offset_right = 81.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 32
+icon = ExtResource("2_8sq4i")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Menu" parent="." instance=ExtResource("1_37p78")]
+visible = false
+
+[node name="Instruction" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.0
+offset_top = -174.0
+offset_right = 91.00012
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "Press Space or Tap to start"
+
+[node name="Instruction2" type="Label" parent="."]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -45.0
+offset_right = 334.0
+offset_bottom = -171.0
+grow_vertical = 0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Use W and S or Drag to move"
+
+[connection signal="pressed" from="OpenMenu" to="." method="_on_open_menu_pressed"]
+[connection signal="reset_game_requested" from="Menu" to="." method="_on_menu_reset_game_requested"]
+[connection signal="resume_game_requested" from="Menu" to="." method="_on_menu_resume_game_requested"]

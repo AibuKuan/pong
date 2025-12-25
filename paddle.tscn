@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv6r2wbfv4e8f"]
+
+[ext_resource type="Texture2D" uid="uid://cv82arbu826sa" path="res://assets/paddle.svg" id="1_0sbc1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ut3sq"]
+radius = 6.0
+height = 120.0
+
+[node name="Paddle" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0sbc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ut3sq")

@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3 uid="uid://uxnqthckfref"]
+
+[ext_resource type="Script" uid="uid://0am7in7i5035" path="res://stage.gd" id="1_gx6sy"]
+[ext_resource type="Texture2D" uid="uid://dv0xxdwiqjgud" path="res://assets/black.png" id="2_1edn8"]
+[ext_resource type="PackedScene" uid="uid://bxevymji3t5c0" path="res://ball.tscn" id="2_aees8"]
+[ext_resource type="PackedScene" uid="uid://b0nv0qmpemoof" path="res://player.tscn" id="3_rnkuw"]
+[ext_resource type="Texture2D" uid="uid://caoq3g48xap2d" path="res://assets/white.png" id="3_vsjsl"]
+[ext_resource type="PackedScene" uid="uid://odfblytgv034" path="res://enemy.tscn" id="4_gx6sy"]
+[ext_resource type="PackedScene" uid="uid://h4y3qitl4qro" path="res://score.tscn" id="5_16g40"]
+[ext_resource type="PackedScene" uid="uid://cvqtnfdoucc6s" path="res://hud.tscn" id="6_vpggq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnkuw"]
+size = Vector2(1152, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aees8"]
+size = Vector2(1152, 10)
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1_gx6sy")
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+position = Vector2(576, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_rnkuw")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(1152, 648)
+texture = ExtResource("2_1edn8")
+
+[node name="TopWall" type="StaticBody2D" parent="."]
+position = Vector2(576, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopWall"]
+scale = Vector2(1152, 10)
+texture = ExtResource("3_vsjsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
+shape = SubResource("RectangleShape2D_aees8")
+
+[node name="BottomWall" type="StaticBody2D" parent="."]
+position = Vector2(576, 643)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomWall"]
+scale = Vector2(1152, 10)
+texture = ExtResource("3_vsjsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall"]
+shape = SubResource("RectangleShape2D_aees8")
+
+[node name="Divider" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(5, 648)
+texture = ExtResource("3_vsjsl")
+
+[node name="Ball" parent="." groups=["balls"] instance=ExtResource("2_aees8")]
+position = Vector2(576, 324)
+
+[node name="Player" parent="." instance=ExtResource("3_rnkuw")]
+position = Vector2(130, 324)
+
+[node name="Enemy" parent="." instance=ExtResource("4_gx6sy")]
+position = Vector2(1022, 324)
+
+[node name="PlayerScore" parent="." instance=ExtResource("5_16g40")]
+offset_left = 502.0
+offset_top = 24.0
+offset_right = 502.0
+offset_bottom = 24.0
+
+[node name="EnemyScore" parent="." instance=ExtResource("5_16g40")]
+offset_left = 608.0
+offset_top = 24.0
+offset_right = 608.0
+offset_bottom = 24.0
+
+[node name="HUD" parent="." instance=ExtResource("6_vpggq")]
+
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pause_game_requested" from="HUD" to="." method="_on_hud_pause_game_requested"]
+[connection signal="reset_game_requested" from="HUD" to="." method="_on_hud_reset_game_requested"]
+[connection signal="resume_game_requested" from="HUD" to="." method="_on_hud_resume_game_requested"]
